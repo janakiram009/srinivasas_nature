@@ -1,0 +1,161 @@
+/* =========================================================
+   Greenroot Organics — Tailwind CSS v4 entry file.
+   Build:  npm run build   (watch: npm run dev)
+   Output: assets/css/tailwind.css  (linked from every page)
+
+   Layout and spacing live as utility classes in the HTML and
+   in the JS templates (assets/js). Only small, heavily reused
+   pieces (buttons, form fields, stars, toasts…) are defined
+   below as components.
+
+   NOTE: Tailwind only generates classes it can find as complete
+   strings in the sources below — never build class names by
+   concatenation (e.g. "tag-" + type) in JS.
+   ========================================================= */
+@import "tailwindcss" source(none);
+@source "../../*.html";
+@source "../js";
+
+/* Colours come from assets/css/theme.css (loaded by every page).
+   Edit colours THERE — "inline" makes classes use the live variables,
+   so colour changes need no rebuild. Fallbacks apply if theme.css is missing. */
+@theme inline {
+  --color-primary: var(--primary, #2f6b3a);
+  --color-primary-dark: var(--primary-dark, #22512b);
+  --color-primary-soft: var(--primary-soft, #e3eedc);
+  --color-secondary: var(--secondary, #e0a21b);
+  --color-secondary-dark: var(--secondary-dark, #7a5200);
+  --color-secondary-soft: var(--secondary-soft, #fbedc4);
+  --color-page: var(--page, #fffaeb);
+  --color-surface: var(--surface, #fbf1d3);
+  --color-card: var(--card, #ffffff);
+  --color-tile: var(--tile, #f8eed4);
+  --color-ink: var(--ink, #26241c);
+  --color-muted: var(--muted, #6b6553);
+  --color-line: var(--line, #ece0bf);
+  --color-footer: var(--footer, #1f3a26);
+  --color-danger: var(--danger, #b3261e);
+}
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --animate-toast-in: toast-in 0.2s ease-out;
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Centered page container */
+@utility wrap {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+  @media (width >= 40rem) {
+    width: min(100% - 48px, 1200px);
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body { @apply bg-page font-sans text-[15px] leading-6 text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-bold tracking-tight text-ink; }
+  a { @apply text-primary transition-colors hover:text-primary-dark; }
+  label { @apply text-sm font-semibold; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea {
+    @apply w-full rounded-lg border border-line bg-card px-3.5 py-2.5 text-[15px] text-ink transition-[border-color,box-shadow] placeholder:text-muted/70;
+  }
+  input:not([type="checkbox"], [type="radio"]):focus, select:focus, textarea:focus {
+    @apply border-primary outline-none ring-4 ring-primary/15;
+  }
+  input[type="checkbox"], input[type="radio"] { @apply size-4 cursor-pointer; accent-color: var(--color-primary); }
+  select { cursor: pointer; }
+  .invalid { @apply border-danger! ring-4! ring-danger/15!; }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent px-5 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-dark hover:text-white; }
+  .btn-secondary { @apply bg-secondary text-ink hover:brightness-95 hover:text-ink; }
+  .btn-outline { @apply border-line bg-card text-ink hover:border-primary hover:text-primary; }
+  .btn-ghost { @apply text-primary hover:bg-primary-soft hover:text-primary-dark; }
+  .btn-sm { @apply h-9 px-4 text-sm; }
+  .btn-lg { @apply h-12 px-7 text-base; }
+  .link-btn { @apply cursor-pointer text-sm font-semibold text-primary hover:text-primary-dark hover:underline; }
+
+  /* Round icon button (wishlist heart) */
+  .icon-btn {
+    @apply grid size-9 cursor-pointer place-items-center rounded-full bg-card text-muted shadow-sm ring-1 ring-line transition-colors hover:text-danger aria-pressed:text-danger;
+  }
+
+  /* Header nav link — current page via aria-current */
+  .nav-link {
+    @apply relative flex h-16 items-center px-3 text-[15px] font-medium text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-primary;
+  }
+
+  /* Product "image" tile: emoji (or <img>) on a neutral background; --bg overrides */
+  .thumb { @apply grid aspect-square place-items-center overflow-hidden bg-[var(--bg,var(--color-tile))] leading-none select-none; }
+  .thumb > img { @apply size-full object-cover; }
+
+  /* Small icon in a soft square (feature lists) */
+  .icon-tile { @apply grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary; }
+
+  /* Section heading row */
+  .section-head { @apply mb-8 flex flex-wrap items-end justify-between gap-4; }
+  .section-head h2 { @apply text-[26px] leading-tight; }
+  .section-head p { @apply mt-1 text-muted; }
+
+  /* Partially-filled stars — set --r (0–5) inline */
+  .stars { @apply inline-block align-[-1px] text-sm leading-none tracking-[1px]; }
+  .stars::before {
+    content: "★★★★★";
+    background: linear-gradient(90deg, var(--color-secondary) calc(var(--r) * 20%), var(--color-line) calc(var(--r) * 20%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Badges */
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .badge-sale { @apply bg-secondary-soft text-secondary-dark; }
+  .badge-new { @apply bg-primary-soft text-primary-dark; }
+
+  /* Form field wrapper + error text */
+  .field { @apply grid gap-1.5; }
+  .field-error { @apply text-[13px] leading-5 text-danger; }
+  .field-error:empty { display: none; }
+
+  /* Alerts */
+  .alert { @apply flex items-start gap-3 rounded-xl border border-primary/20 bg-primary-soft px-4 py-3 text-sm text-ink; }
+  .alert-error { @apply border-danger/20 bg-danger/8 text-danger; }
+  .alert-info { @apply border-line bg-surface; }
+
+  /* Quantity stepper */
+  .qty { @apply inline-flex h-10 items-center rounded-full border border-line bg-card; }
+  .qty button { @apply grid size-10 cursor-pointer place-items-center text-lg text-ink hover:text-primary disabled:cursor-not-allowed disabled:opacity-35; }
+  .qty input { @apply h-full w-9 appearance-none border-0 p-0 text-center font-semibold; -moz-appearance: textfield; }
+  .qty input:focus { @apply ring-0; }
+  .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  /* Order summary rows (rendered by summaryHtml) */
+  .summary-row { @apply flex justify-between gap-4 py-1 text-[15px] text-muted; }
+  .summary-row > :last-child { @apply text-ink; }
+  .summary-total { @apply mt-3 border-t border-line pt-3 text-lg font-bold text-ink; }
+  .summary-total > :first-child { @apply text-ink; }
+
+  /* Toast */
+  .toast { @apply flex max-w-[360px] animate-toast-in items-center gap-2.5 rounded-xl bg-ink px-4 py-3 text-sm text-white shadow-lg; }
+  .toast::before { content: "✓"; @apply font-bold text-[#9fd49f]; }
+  .toast-error::before { content: "!"; @apply text-[#ffb4ab]; }
+}
