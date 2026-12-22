@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../apps";
+
+/* Design system */
+
+@theme {
+    --font-sans: "Inter", sans-serif;
+
+    --color-primary: #166534;
+    --color-secondary: #ca8a04;
+
+    --color-background: #f9fafb;
+}

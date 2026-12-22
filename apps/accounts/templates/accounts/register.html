@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <main class="px-4 pt-14">
+    <div class="mx-auto w-full max-w-md rounded-3xl bg-card p-8 shadow-[0_20px_50px_-24px_rgba(28,53,34,0.25)] sm:p-10">
+      <h1 class="text-2xl">Create an account</h1>
+      <p class="mt-1 text-muted">Get 10% off your first order with code <b class="text-ink">ORGANIC10</b>.</p>
+
+      <div class="alert alert-error mt-6" id="form-error" role="alert" hidden></div>
+
+      <form id="register-form" class="mt-6 grid gap-5" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name">
+          <small class="field-error" data-for="name"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email">
+          <small class="field-error" data-for="email"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="new-password" aria-describedby="pw-hint">
+          <small id="pw-hint" class="text-[13px] text-muted">At least 8 characters, including a number.</small>
+          <small class="field-error" data-for="password"></small>
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" type="password" autocomplete="new-password">
+          <small class="field-error" data-for="confirm"></small>
+        </div>
+        <div class="field">
+          <label class="flex cursor-pointer items-start gap-2.5 font-normal"><input type="checkbox" id="terms" class="mt-1"> <span>I agree to the <a href="contact.html#faq">terms</a> and <a href="contact.html#faq">privacy policy</a></span></label>
+          <small class="field-error" data-for="terms"></small>
+        </div>
+        <button class="btn btn-primary btn-lg w-full" type="submit">Create account</button>
+      </form>
+
+      <p class="mt-6 text-center text-[15px] text-muted">Already have an account? <a href="{% url 'accounts:login' %}" class="font-semibold">Sign in</a></p>
+    </div>
+  </main>
+{% endblock %}

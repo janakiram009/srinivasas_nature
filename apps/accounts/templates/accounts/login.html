@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block main %}
+<div class="mx-auto max-w-md px-4 py-12">
+
+    <h1 class="mb-2 text-2xl font-semibold">
+        Welcome
+    </h1>
+
+    <p class="mb-6 text-gray-600">
+        Enter your mobile number to continue.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label class="mb-2 block">
+            Mobile number
+        </label>
+
+        {{ form.phone_number }}
+        {% comment %} <button type="submit">Send OTP</button> {% endcomment %}
+        {% for error in form.phone_number.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+        {% endfor %}
+
+        <button
+            type="submit"
+            class="mt-5 w-full rounded-lg bg-green-700 px-4 py-3 text-black"
+        >
+            Continue with OTP
+        </button>
+    </form>
+
+    <div class="my-5 text-center text-gray-500">
+        OR
+    </div>
+
+    <a
+        href="{% url 'accounts:password_login' %}"
+        class="block rounded-lg border px-4 py-3 text-center"
+    >
+        Login with password
+    </a>
+
+</div>
+{% endblock %}

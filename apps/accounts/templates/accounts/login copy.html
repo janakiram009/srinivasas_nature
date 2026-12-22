@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block main %}
+<main class="px-4 pt-14">
+    <div class="mx-auto w-full max-w-md rounded-3xl bg-card p-8 shadow-[0_20px_50px_-24px_rgba(28,53,34,0.25)] sm:p-10">
+
+        <h1 class="text-2xl">Sign in</h1>
+        {% comment %} <p class="mt-1 text-muted">
+            Welcome back. Sign in to see your orders and saved items.
+        </p> {% endcomment %}
+
+        <div
+            class="alert alert-error mt-6"
+            id="form-error"
+            role="alert"
+            hidden
+        ></div>
+
+        <form
+            id="login-form"
+            class="mt-6 grid gap-5"
+            method="POST"
+            action="{% url 'accounts:login' %}"
+        >
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="phone_number">Phone number</label>
+                <input
+                    id="phone_number"
+                    name="phone_number"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="Enter your phone number"
+                    required
+                >
+                <small class="field-error" data-for="phone_number"></small>
+            </div>
+
+            <button
+                class="btn btn-primary btn-lg w-full"
+                type="submit"
+            >
+                Continue
+            </button>
+        </form>
+
+        {% comment %} <p class="mt-6 text-center text-[15px] text-muted">
+            New to Greenroot?
+            <a
+                href="/accounts/register/?next=/customers/account/"
+                id="register-link"
+                class="font-semibold"
+            >
+                Create an account
+            </a>
+        </p> {% endcomment %}
+    </div>
+</main>
+{% endblock %}

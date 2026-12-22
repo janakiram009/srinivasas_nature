@@ -1,0 +1,87 @@
+<div id="customer-form-container">
+    <c-card title="Add a new customer">
+        <div class="mb-6">
+            <p class="text-sm text-gray-500">
+                Enter the customer's details below to create a new customer record.
+            </p>
+        </div>
+
+        <form
+            hx-post="{% url 'customers:create' %}"
+            hx-target="#customer-content"
+            hx-swap="outerHTML"
+            class="space-y-6"
+        >
+            {% csrf_token %}
+            <input type="hidden" name="q" value="{{ search }}">
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div class="space-y-1.5">
+                    <c-input
+                        label="Customer name"
+                        id="id_name"
+                        name="name"
+                        value="{{ form.name.value|default_if_none:'' }}"
+                        placeholder="Enter customer name"
+                        invalid="{{ form.name.errors|yesno:'true,false' }}"
+                        required
+                    />
+                    {% for error in form.name.errors %}
+                        <p class="flex items-center gap-1.5 text-xs font-medium text-red-600">
+                            <span aria-hidden="true">!</span>
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <c-input
+                        label="Email address"
+                        id="id_email"
+                        name="email"
+                        type="email"
+                        value="{{ form.email.value|default_if_none:'' }}"
+                        placeholder="name@example.com"
+                        invalid="{{ form.email.errors|yesno:'true,false' }}"
+                        required
+                    />
+                    {% for error in form.email.errors %}
+                        <p class="flex items-center gap-1.5 text-xs font-medium text-red-600">
+                            <span aria-hidden="true">!</span>
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="space-y-1.5">
+                    <c-input
+                        label="Phone number"
+                        id="id_phone"
+                        name="phone"
+                        value="{{ form.phone.value|default_if_none:'' }}"
+                        placeholder="Enter phone number"
+                        invalid="{{ form.phone.errors|yesno:'true,false' }}"
+                    />
+                    {% for error in form.phone.errors %}
+                        <p class="flex items-center gap-1.5 text-xs font-medium text-red-600">
+                            <span aria-hidden="true">!</span>
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% for error in form.non_field_errors %}
+                <c-alert type="error">
+                    {{ error }}
+                </c-alert>
+            {% endfor %}
+
+            <div class="flex flex-col-reverse gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:justify-end">
+                <c-button type="submit">
+                    Add customer
+                </c-button>
+            </div>
+        </form>
+    </c-card>
+</div>

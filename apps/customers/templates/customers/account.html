@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+
+  <main class="wrap max-w-[960px] pt-10">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl" id="greeting">Your account</h1>
+        <p class="mt-1 text-muted" id="account-email"></p>
+      </div>
+      <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg"><a href="{% url 'accounts:logout' %}">Sign out</a></button>
+    </div>
+
+    <div class="mt-8 flex gap-1 border-b border-line" id="account-tabs" role="tablist" aria-label="Account sections">
+      <button class="-mb-px cursor-pointer border-b-2 border-transparent px-4 py-3 font-semibold text-muted hover:text-ink aria-selected:border-primary aria-selected:text-ink" role="tab" data-tab="orders" aria-controls="tab-panel">Orders</button>
+      <button class="-mb-px cursor-pointer border-b-2 border-transparent px-4 py-3 font-semibold text-muted hover:text-ink aria-selected:border-primary aria-selected:text-ink" role="tab" data-tab="wishlist" aria-controls="tab-panel">Wishlist</button>
+      <button class="-mb-px cursor-pointer border-b-2 border-transparent px-4 py-3 font-semibold text-muted hover:text-ink aria-selected:border-primary aria-selected:text-ink" role="tab" data-tab="profile" aria-controls="tab-panel">Profile</button>
+    </div>
+
+    <div class="pt-8" id="tab-panel" role="tabpanel" aria-live="polite"></div>
+  </main>
+
+{% endblock %}

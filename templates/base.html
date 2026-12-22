@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenroot Organics — Organic groceries from Indian farms</title>
+  <meta name="description" content="Certified organic fruits, vegetables, dairy, grains and pantry staples from small Indian farms. Free delivery over ₹499.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+</head>
+
+<body data-page="{% block page_name %}home{% endblock %}">
+  <div id="site-header"></div>
+  {% block main %}
+  {% endblock %}
+  <div id="site-footer"></div>
+  <script src="{% static 'js/data.js' %}"></script>
+  <script src="{% static 'js/store.js' %}"></script>
+  <script src="{% static 'js/layout.js' %}"></script>
+  <script src="{% static 'js/pages/' %}{{ js_file }}"></script></body>
+</html>

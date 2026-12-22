@@ -1,0 +1,35 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Django Starter{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/app.css' %}">
+</head>
+
+<body
+    class="min-h-screen bg-background font-sans text-gray-900"
+    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+>
+
+    {% block main %}
+    {% endblock %}
+
+    <script src="{% static 'js/app.js' %}" defer></script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

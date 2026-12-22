@@ -1,0 +1,27 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:js": "esbuild src/app.js --bundle --minify --outfile=../static/js/app.js",
+    "dev:css": "npx @tailwindcss/cli -i ./src/app.css -o ../static/css/app.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/app.css -o ../static/css/app.css --minify",
+    "dev:js": "esbuild src/app.js --bundle --outfile=../static/js/app.js --watch",
+    "build": "npm run build:css && npm run build:js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "alpinejs": "^3.17.5",
+    "htmx.org": "^2.0.11"
+  }
+}

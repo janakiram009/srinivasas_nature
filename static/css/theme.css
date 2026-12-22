@@ -1,0 +1,37 @@
+/* =========================================================
+   theme.css — SITE COLOURS (edit this file to re-theme the site)
+
+   Every page loads this file before tailwind.css, and all
+   Tailwind colour classes (bg-primary, text-secondary,
+   border-line, bg-page …) read these variables at runtime.
+
+   ➜ Change a value, save, refresh the browser. No rebuild needed.
+   ========================================================= */
+:root {
+  /* Primary — main actions: buttons, links, active states */
+  --primary: #d12863;
+  --primary-dark: #8aeb99;     /* hover / pressed */
+  --primary-soft: #e3eedc;     /* light tint: badges, highlights */
+
+  /* Secondary — accents: star ratings, offer tags, highlights */
+  --secondary: #1be039;
+  --secondary-dark: #107a00;   /* text on secondary-soft */
+  --secondary-soft: #cbfbc4;
+
+  /* Page backgrounds */
+  --page: #ebffec;             /* main page background (warm yellow) */
+  --surface: #b3d8a7;          /* tinted sections: hero, panels */
+  --card: #ffffff;             /* cards, forms, header */
+  --tile: #bbf7ad;             /* product image tiles */
+
+  /* Text and borders */
+  --ink: #26241c;              /* headings and body text */
+  --muted: #6b6553;            /* secondary text */
+  --line: #3d5643;             /* borders and dividers */
+
+  /* Footer background */
+  --footer: #1f3a26;
+
+  /* Status */
+  --danger: #b3261e;
+}

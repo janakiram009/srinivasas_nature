@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block page_name %}home{% endblock %}
+{% block main %}
+  <main>
+    <!-- Hero: headline + today's harvest list -->
+    <section class="border-b border-line bg-surface">
+      <div class="wrap grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <h1 class="max-w-[16ch] text-[clamp(36px,5vw,56px)] leading-[1.06] font-extrabold">Organic groceries, picked yesterday, at your door today.</h1>
+          <p class="mt-5 max-w-[48ch] text-lg leading-8 text-muted">We buy straight from 120+ certified organic farms across India. Order by 11 PM and it arrives the next morning.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="{% url 'catalog:shop' %}" class="btn btn-primary btn-lg">Shop all products</a>
+            <a href="{% url 'catalog:shop' %}?deals=1" class="btn btn-outline btn-lg">See current offers</a>
+          </div>
+          <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6">
+            <div><dt class="text-sm text-muted">Partner farms</dt><dd class="text-2xl font-bold">120+</dd></div>
+            <div><dt class="text-sm text-muted">Homes served</dt><dd class="text-2xl font-bold">15,000+</dd></div>
+            <div><dt class="text-sm text-muted">Average rating</dt><dd class="text-2xl font-bold">4.8 / 5</dd></div>
+          </dl>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-card p-6 shadow-[0_24px_48px_-24px_rgba(28,53,34,0.25)] sm:p-8">
+          <div class="mb-2 flex items-baseline justify-between gap-4">
+            <h2 class="text-xl">Today's harvest</h2>
+            <span class="text-sm text-muted" id="harvest-date" ></span>
+          </div>
+          <p class="mb-3 text-sm text-muted">Picked this morning, delivered tomorrow.</p>
+          <ul class="divide-y divide-line" id="harvest-list" style="display: none;"></ul>
+          <div><img src="{{ banner_image_url }}" alt="Fresh organic produce" class="block w-full rounded-xl object-cover"></div>
+          <a href="{% url 'catalog:shop' %}?category=vegetables" class="btn btn-outline mt-5 w-full">See all fresh produce</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="wrap mt-20" aria-labelledby="cat-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-title">Shop by category</h2>
+          <p>Everything for the week, from one trusted source.</p>
+        </div>
+        <a href="{% url 'catalog:shop' %}" class="text-[15px] font-semibold">All products</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" id="category-grid"></div>
+    </section>
+
+    <!-- Popular -->
+    <section class="wrap mt-20" aria-labelledby="pop-title">
+      <div class="section-head">
+        <div>
+          <h2 id="pop-title">Popular this week</h2>
+          <p>Our customers' most-ordered products.</p>
+        </div>
+        <a href="{% url 'catalog:shop' %}?sort=reviews" class="text-[15px] font-semibold">View all</a>
+      </div>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" id="featured-grid"></div>
+    </section>
+
+    <!-- How it works (a real sequence) -->
+    <section class="mt-24 border-y border-line bg-surface py-20" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="how-title">From farm to your kitchen in a day</h2>
+            <p>A short supply chain that keeps food fresh and pays farmers fairly.</p>
+          </div>
+        </div>
+        <ol class="grid gap-6 md:grid-cols-3">
+          <li class="rounded-2xl border border-line bg-card p-6">
+            <span class="text-sm font-semibold text-primary">Step 1</span>
+            <h3 class="mt-2 text-lg">You order by 11 PM</h3>
+            <p class="mt-1 text-muted">Pick what you need. No minimum order, and you choose a morning or evening slot.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-card p-6">
+            <span class="text-sm font-semibold text-primary">Step 2</span>
+            <h3 class="mt-2 text-lg">Farmers harvest at dawn</h3>
+            <p class="mt-1 text-muted">Your order goes to partner farms overnight. Produce is picked, checked and packed without plastic.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-card p-6">
+            <span class="text-sm font-semibold text-primary">Step 3</span>
+            <h3 class="mt-2 text-lg">Delivered the same morning</h3>
+            <p class="mt-1 text-muted">Dairy arrives chilled. If anything isn't right, tell us within 24 hours for a refund or replacement.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Offers -->
+    <section class="wrap mt-24" aria-labelledby="deal-title">
+      <div class="section-head">
+        <div>
+          <h2 id="deal-title">On offer now</h2>
+          <p>Seasonal prices while stocks last.</p>
+        </div>
+        <a href="{% url 'catalog:shop' %}?deals=1" class="text-[15px] font-semibold">All offers</a>
+      </div>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4" id="deals-grid"></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="wrap mt-24" aria-labelledby="rev-title">
+      <div class="section-head">
+        <div>
+          <h2 id="rev-title">Trusted by 15,000 households</h2>
+          <p>Rated 4.8 out of 5 across more than 2,700 product reviews.</p>
+        </div>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <figure class="flex flex-col rounded-2xl border border-line p-6">
+          <span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span>
+          <blockquote class="mt-4 flex-1 text-[17px] leading-7">“The tomatoes actually taste like tomatoes again. My kids now ask for salad.”</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-4">
+            <span class="grid size-10 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary-dark" aria-hidden="true">PS</span>
+            <span><b class="block text-sm">Priya S.</b><span class="text-sm text-muted">Bengaluru, customer since 2021</span></span>
+          </figcaption>
+        </figure>
+        <figure class="flex flex-col rounded-2xl border border-line p-6">
+          <span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span>
+          <blockquote class="mt-4 flex-1 text-[17px] leading-7">“The ghee and A2 milk are outstanding. Delivery is always on time and well packed.”</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-4">
+            <span class="grid size-10 place-items-center rounded-full bg-secondary-soft text-sm font-bold text-secondary-dark" aria-hidden="true">AM</span>
+            <span><b class="block text-sm">Arjun M.</b><span class="text-sm text-muted">Pune, customer since 2022</span></span>
+          </figcaption>
+        </figure>
+        <figure class="flex flex-col rounded-2xl border border-line p-6">
+          <span class="stars" style="--r:4" role="img" aria-label="4 out of 5 stars"></span>
+          <blockquote class="mt-4 flex-1 text-[17px] leading-7">“Finally a store where I can trust the label. The millets and dals are top quality.”</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-4">
+            <span class="grid size-10 place-items-center rounded-full bg-surface text-sm font-bold text-ink" aria-hidden="true">FK</span>
+            <span><b class="block text-sm">Fatima K.</b><span class="text-sm text-muted">Hyderabad, customer since 2020</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- First-order offer -->
+    <section class="wrap mt-24">
+      <div class="grid items-center gap-6 rounded-2xl bg-primary px-8 py-10 text-white md:grid-cols-[1fr_auto] md:px-12 md:py-12">
+        <div>
+          <h2 class="text-[26px] text-white">10% off your first order</h2>
+          <p class="mt-2 max-w-[52ch] text-white/80">Create a free account and use code <b class="rounded bg-card/15 px-1.5 py-0.5 text-white">ORGANIC10</b> at checkout. Valid on orders of any size.</p>
+        </div>
+        <a href="/register" class="btn btn-lg bg-card text-primary hover:bg-primary-soft hover:text-primary-dark">Create an account</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}

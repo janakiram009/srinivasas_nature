@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block page_name %}shop{% endblock %}
+{% block main %}
+  <main class="wrap pt-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a class="text-muted hover:text-ink" href="index.html">Home</a> / <span id="crumb">All products</span></nav>
+    <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl" id="shop-title">All products</h1>
+        <p class="mt-1 text-muted" id="result-count" aria-live="polite"></p>
+      </div>
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <form class="relative min-w-0 flex-1 sm:w-64 sm:flex-none" id="shop-search-form" role="search">
+          <label for="shop-search" class="sr-only">Search products</label>
+          <input id="shop-search" type="search" placeholder="Search products" autocomplete="off" class="rounded-full py-2">
+        </form>
+        <label for="sort" class="sr-only">Sort by</label>
+        <select id="sort" class="w-auto rounded-full py-2 pr-9">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Highest rated</option>
+          <option value="reviews">Most reviewed</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm h-11 lg:hidden" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <!-- Filters (collapsed below lg until data-open) -->
+      <aside class="hidden rounded-2xl border border-line p-5 data-open:block lg:sticky lg:top-24 lg:block lg:border-0 lg:p-0" id="filters" aria-label="Filters">
+        <h2 class="mb-2 text-sm font-semibold">Category</h2>
+        <ul class="grid gap-0.5" id="category-filter"></ul>
+
+        <h2 class="mt-7 mb-2 text-sm font-semibold">Price</h2>
+        <ul class="grid gap-0.5" id="price-filter"></ul>
+
+        <h2 class="mt-7 mb-2 text-sm font-semibold">Rating</h2>
+        <ul class="grid gap-0.5" id="rating-filter"></ul>
+
+        <h2 class="mt-7 mb-2 text-sm font-semibold">More</h2>
+        <label class="flex cursor-pointer items-center gap-2.5 py-1.5 text-[15px] font-normal"><input type="checkbox" id="sale-filter"> On offer</label>
+        <label class="flex cursor-pointer items-center gap-2.5 py-1.5 text-[15px] font-normal"><input type="checkbox" id="instock-filter"> Hide low-stock items</label>
+
+        <button class="link-btn mt-6" id="reset-filters">Clear filters</button>
+      </aside>
+
+      <section aria-labelledby="shop-title">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3" id="product-grid"></div>
+        <div class="rounded-2xl bg-surface px-6 py-16 text-center" id="no-results" hidden>
+          <h2 class="text-xl">No products match these filters</h2>
+          <p class="mt-1 text-muted">Check the spelling or remove a filter to see more.</p>
+          <button class="btn btn-primary mt-5" id="reset-filters-2">Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}
