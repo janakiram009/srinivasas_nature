@@ -9,3 +9,4 @@ pillow==13.0.0
 redis==8.2.1
 sqlparse==0.6.1
 typing_extensions==4.16.0
+whitenoise==6.12.0

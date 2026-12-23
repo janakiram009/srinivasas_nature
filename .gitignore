@@ -16,7 +16,7 @@ build/
 # Django
 #db.sqlite3
 #staticfiles/
-#Smedia/
+#media/
 
 # Frontend
 node_modules/
